@@ -13,6 +13,7 @@ VibratoEditor::VibratoEditor (VibratoProcessor& p)
     activeAtt = std::make_unique<ButtonAttachment> (st, pid::active, activeButton);
     syncAtt   = std::make_unique<ButtonAttachment> (st, pid::sync,   syncButton);
     addAndMakeVisible (activeButton);
+    addAndMakeVisible (presetBar);
     addAndMakeVisible (syncButton);
     addAndMakeVisible (scope);
     addAndMakeVisible (rateLed);
@@ -182,7 +183,7 @@ void VibratoEditor::paint (juce::Graphics& g)
     g.drawText ("Malade", juce::Rectangle<float> (400.0f, 12.0f, 290.0f, 62.0f), juce::Justification::centredRight, false);
     g.setColour (colour::soft);
     g.setFont (fonts->hand (14.0f));
-    g.drawText ("v0.3", juce::Rectangle<float> (694.0f, 44.0f, 40.0f, 18.0f), juce::Justification::centredLeft, false);
+    g.drawText ("v" + juce::String (JucePlugin_VersionString).upToLastOccurrenceOf (".", false, false), juce::Rectangle<float> (694.0f, 44.0f, 40.0f, 18.0f), juce::Justification::centredLeft, false);
 
     auto heading = [&] (const juce::String& text, float x, float y)
     {
@@ -234,6 +235,7 @@ void VibratoEditor::resized()
 {
     // ---- Main window ----
     activeButton.setBounds (28, 30, 110, 28);
+    presetBar.setBounds (150, 29, 362, 30);
     scope.setBounds  (28, 106, 272, 104);
     {
         // LED just right of the "LFO" title.

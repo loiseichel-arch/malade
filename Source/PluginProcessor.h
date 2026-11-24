@@ -4,6 +4,7 @@
 #include <atomic>
 #include "dsp/VibratoEngine.h"
 #include "Parameters.h"
+#include "PresetManager.h"
 
 class VibratoProcessor : public juce::AudioProcessor
 {
@@ -36,6 +37,7 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
 
     juce::AudioProcessorValueTreeState apvts;
+    PresetManager presets { apvts, "Malade", { params::id::active } };   // a preset recalls everything but "on"
 
     // Live values for the interface (written by the audio thread).
     std::atomic<float> uiRateNorm   { 0.0f };   // position of the main Rate knob, 0..1

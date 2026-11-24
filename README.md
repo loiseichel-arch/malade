@@ -1,9 +1,10 @@
-# Malade v0.3
+# Malade v0.4
 
 Plugin de vibrato (ex-« Vibrato ») de **Planet Gloria** (AAX pour Pro Tools, plus AU, VST3 et une app autonome pour tester) écrit avec JUCE.
 
 ## Ce qu'il fait
 
+- **Presets** (en haut, à côté de on) : nom du preset, flèches ‹ › pour passer au suivant, clic sur le nom pour la liste, **Save**, **Delete**. **Init** = tous les réglages par défaut. Un astérisque * s'affiche quand un réglage a bougé depuis le chargement. Un preset rappelle tout le plugin (enveloppe comprise) sauf le bouton on. Les presets sont des fichiers dans `Documents/Planet Gloria/Malade/Presets` (sous-dossiers possibles : enregistrer « Leads/Slow » crée le dossier Leads) ; « Open presets folder » dans la liste ouvre ce dossier.
 - **Rate / Depth** : vitesse et profondeur du vibrato. Depth 100 % = ±1 demi-ton.
 - **LED rate** (à côté du titre LFO) : sa luminosité suit le LFO en fondu, comme sur un Jupiter-4, y compris quand l'enveloppe fait bouger le rate.
 - **Formes du LFO** : sinus, triangle, carré, dent de scie montante, dent de scie descendante, aléatoire. La forme est celle du mouvement de hauteur, comme sur un synthé : le carré fait une vraie trille, sans clic.
@@ -105,9 +106,12 @@ Source/
   ui/Sketch.h                couleurs, polices, traits dessinés à la main
   ui/SketchLookAndFeel.*     dessin des potards et interrupteurs
   ui/Components.h            potard avec label/LED, sélecteur de forme, écran du LFO, LED rate, vumètre, interrupteur
+  PresetManager.h            les presets (même fichier dans tous les plugins Planet Gloria)
+  ui/PresetBar.h             la ligne des presets de l'en-tête
+tools/
+  ui_snapshot.cpp            Linux : teste les presets et enregistre une image de la fenêtre (-DMALADE_TESTS=ON)
 ```
 
 ## Limites connues
 
-- Pas de système de presets intégré : utilise le menu de presets de Pro Tools en haut de la fenêtre du plugin.
 - Le LFO synchronisé suit le tempo mais n'est pas recalé sur la position de lecture (il ne repart pas pile sur le temps).

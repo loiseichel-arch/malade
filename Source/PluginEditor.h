@@ -3,6 +3,7 @@
 #include "PluginProcessor.h"
 #include "ui/SketchLookAndFeel.h"
 #include "ui/Components.h"
+#include "ui/PresetBar.h"
 
 class VibratoEditor : public juce::AudioProcessorEditor,
                       private juce::Timer
@@ -30,6 +31,7 @@ private:
 
     // ---- Main window ----
     ResetToggle activeButton { "on", true }, syncButton { "tempo sync", false };
+    PresetBar presetBar { proc.presets };
     std::unique_ptr<ButtonAttachment> activeAtt, syncAtt;
 
     LfoScope scope;
