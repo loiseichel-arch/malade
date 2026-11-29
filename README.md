@@ -1,4 +1,4 @@
-# GloriaVib v0.4 (ex-Malade)
+# GloriaVib v0.5 (ex-Malade)
 
 **0.5.0** : Malade s'appelle maintenant **GloriaVib** (noms affichés seulement : sessions et presets inchangés ; l'installateur efface les anciens fichiers Malade, et les presets de `Documents/Planet Gloria/Malade` passent dans `…/GloriaVib`). Fond écru et patine d'usure très discrète, comme toute la famille (GloriaComp, GloriaSat, GloriaVerb).
 
