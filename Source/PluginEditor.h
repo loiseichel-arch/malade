@@ -4,6 +4,7 @@
 #include "ui/SketchLookAndFeel.h"
 #include "ui/Components.h"
 #include "ui/PresetBar.h"
+#include "ui/Patina.h"
 
 class VibratoEditor : public juce::AudioProcessorEditor,
                       private juce::Timer
@@ -13,6 +14,7 @@ public:
     ~VibratoEditor() override;
 
     void paint (juce::Graphics&) override;
+    void paintOverChildren (juce::Graphics& g) override { patina.draw (g, getWidth(), getHeight()); }
     void resized() override;
 
 private:
@@ -26,6 +28,7 @@ private:
     SketchLookAndFeel laf;
     juce::SharedResourcePointer<sketch::Fonts> fonts;
     juce::TooltipWindow tooltips { this, 600 };
+    sketch::Patina patina { 0x56696221 };   // GloriaVib's own wear
 
     using ButtonAttachment = juce::AudioProcessorValueTreeState::ButtonAttachment;
 

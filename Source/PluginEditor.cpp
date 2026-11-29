@@ -178,9 +178,18 @@ void VibratoEditor::paint (juce::Graphics& g)
     // ---- Main window ----
     stroke (g, rectStroke ({ 7.0f, 7.0f, (float) W - 14.0f, (float) mainH - 14.0f }, 11, 1.0f, 3.0f), 2.4f);
 
-    g.setColour (colour::accent);
-    g.setFont (fonts->title (56.0f));
-    g.drawText ("Malade", juce::Rectangle<float> (400.0f, 12.0f, 290.0f, 62.0f), juce::Justification::centredRight, false);
+    // Logo: GloriaVib, "Gloria" in ink and "Vib" in red (right-aligned, as before).
+    {
+        const auto font = fonts->title (56.0f);
+        const float wG = juce::GlyphArrangement::getStringWidth (font, "Gloria");
+        const float wV = juce::GlyphArrangement::getStringWidth (font, "Vib");
+        const float x0 = 690.0f - wG - wV - 4.0f;
+        g.setFont (font);
+        g.setColour (colour::ink);
+        g.drawText ("Gloria", juce::Rectangle<float> (x0, 12.0f, wG + 4.0f, 62.0f), juce::Justification::centredLeft, false);
+        g.setColour (colour::accent);
+        g.drawText ("Vib", juce::Rectangle<float> (x0 + wG, 12.0f, wV + 6.0f, 62.0f), juce::Justification::centredLeft, false);
+    }
     g.setColour (colour::soft);
     g.setFont (fonts->hand (14.0f));
     g.drawText ("v" + juce::String (JucePlugin_VersionString).upToLastOccurrenceOf (".", false, false), juce::Rectangle<float> (694.0f, 44.0f, 40.0f, 18.0f), juce::Justification::centredLeft, false);

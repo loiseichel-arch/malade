@@ -1,10 +1,12 @@
-# Malade v0.4
+# GloriaVib v0.4 (ex-Malade)
+
+**0.5.0** : Malade s'appelle maintenant **GloriaVib** (noms affichés seulement : sessions et presets inchangés ; l'installateur efface les anciens fichiers Malade, et les presets de `Documents/Planet Gloria/Malade` passent dans `…/GloriaVib`). Fond écru et patine d'usure très discrète, comme toute la famille (GloriaComp, GloriaSat, GloriaVerb).
 
 Plugin de vibrato (ex-« Vibrato ») de **Planet Gloria** (AAX pour Pro Tools, plus AU, VST3 et une app autonome pour tester) écrit avec JUCE.
 
 ## Ce qu'il fait
 
-- **Presets** (en haut, à côté de on) : nom du preset, flèches ‹ › pour passer au suivant, clic sur le nom pour la liste, **Save**, **Delete**. **Init** = tous les réglages par défaut. Un astérisque * s'affiche quand un réglage a bougé depuis le chargement. Un preset rappelle tout le plugin (enveloppe comprise) sauf le bouton on. Les presets sont des fichiers dans `Documents/Planet Gloria/Malade/Presets` (sous-dossiers possibles : enregistrer « Leads/Slow » crée le dossier Leads) ; « Open presets folder » dans la liste ouvre ce dossier.
+- **Presets** (en haut, à côté de on) : nom du preset, flèches ‹ › pour passer au suivant, clic sur le nom pour la liste, **Save**, **Delete**. **Init** = tous les réglages par défaut. Un astérisque * s'affiche quand un réglage a bougé depuis le chargement. Un preset rappelle tout le plugin (enveloppe comprise) sauf le bouton on. Les presets sont des fichiers dans `Documents/Planet Gloria/GloriaVib/Presets` (sous-dossiers possibles : enregistrer « Leads/Slow » crée le dossier Leads) ; « Open presets folder » dans la liste ouvre ce dossier.
 - **Rate / Depth** : vitesse et profondeur du vibrato. Depth 100 % = ±1 demi-ton.
 - **LED rate** (à côté du titre LFO) : sa luminosité suit le LFO en fondu, comme sur un Jupiter-4, y compris quand l'enveloppe fait bouger le rate.
 - **Formes du LFO** : sinus, triangle, carré, dent de scie montante, dent de scie descendante, aléatoire. La forme est celle du mouvement de hauteur, comme sur un synthé : le carré fait une vraie trille, sans clic.
@@ -15,7 +17,7 @@ Plugin de vibrato (ex-« Vibrato ») de **Planet Gloria** (AAX pour Pro Tools, p
 - **Mix, Output, On**.
 - **Panneau Envelope** (bouton « envelope ») :
   - **Detection** (nouveau en v0.3) : ces réglages n'agissent que sur la détection, pas sur le son.
-    - **source** : **input** (le son de la piste) ou **sidechain** (une autre piste envoyée sur l'entrée sidechain / « key » de Malade, par exemple une caisse claire qui relance le vibrato d'une nappe). Si aucun sidechain n'est branché, le panneau l'indique.
+    - **source** : **input** (le son de la piste) ou **sidechain** (une autre piste envoyée sur l'entrée sidechain / « key » de GloriaVib, par exemple une caisse claire qui relance le vibrato d'une nappe). Si aucun sidechain n'est branché, le panneau l'indique.
     - **Threshold** : niveau à partir duquel une nouvelle attaque est détectée (chaque nouvelle note ou accord relance les mouvements).
     - **Contrast** : expandeur sur la détection. Les attaques ressortent du sustain ; plus il est haut, plus les attaques douces (legato) sont prises. À 100 % il peut déclencher en trop.
     - **SC HP / SC LP** : filtres sur la source de détection (par défaut HP à 150 Hz, pour que la basse ne masque pas les attaques).
@@ -51,13 +53,13 @@ cmake --build build --config Release
 Le premier build prend plusieurs minutes. Les plugins sont ensuite ici :
 
 ```
-build/Malade_artefacts/Release/AAX/Malade.aaxplugin
-build/Malade_artefacts/Release/AU/Malade.component
-build/Malade_artefacts/Release/VST3/Malade.vst3
-build/Malade_artefacts/Release/Standalone/Malade.app
+build/Malade_artefacts/Release/AAX/GloriaVib.aaxplugin
+build/Malade_artefacts/Release/AU/GloriaVib.component
+build/Malade_artefacts/Release/VST3/GloriaVib.vst3
+build/Malade_artefacts/Release/Standalone/GloriaVib.app
 ```
 
-Tu peux aussi ouvrir `build/Malade.xcodeproj` dans Xcode et compiler depuis là.
+Tu peux aussi ouvrir `build/GloriaVib.xcodeproj` dans Xcode et compiler depuis là.
 
 Sur Windows (Visual Studio) : `cmake -B build -A x64` puis `cmake --build build --config Release`.
 
@@ -65,8 +67,8 @@ Sur Windows (Visual Studio) : `cmake -B build -A x64` puis `cmake --build build 
 
 Chaque envoi sur GitHub compile le plugin (onglet **Actions**, environ 15 minutes) et fabrique deux installateurs :
 
-- **Mac** : `Malade-<version>-mac.dmg`. Ouvre-le, double-clique sur « Install Malade.pkg » et choisis les formats (VST3, Audio Unit, app ; AAX en option). Universel Apple Silicon + Intel, macOS 11 et plus. L'installateur n'est pas signé par Apple : la première fois, fais clic droit > Ouvrir, ou Réglages Système > Confidentialité et sécurité > « Ouvrir quand même ». Plus besoin du Terminal ni de `sudo xattr` : les fichiers installés par l'installateur ne sont pas mis en quarantaine.
-- **Windows** : `Malade-<version>-windows-setup.exe` (VST3 et app ; AAX en option), 64 bits. Non signé : si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ».
+- **Mac** : `GloriaVib-<version>-mac.dmg`. Ouvre-le, double-clique sur « Install GloriaVib.pkg » et choisis les formats (VST3, Audio Unit, app ; AAX en option). Universel Apple Silicon + Intel, macOS 11 et plus. L'installateur n'est pas signé par Apple : la première fois, fais clic droit > Ouvrir, ou Réglages Système > Confidentialité et sécurité > « Ouvrir quand même ». Plus besoin du Terminal ni de `sudo xattr` : les fichiers installés par l'installateur ne sont pas mis en quarantaine.
+- **Windows** : `GloriaVib-<version>-windows-setup.exe` (VST3 et app ; AAX en option), 64 bits. Non signé : si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ».
 
 Pour donner le plugin à quelqu'un : une version marquée d'une étiquette (`v0.3.0`…) publie les deux installateurs sur la page **Releases** du dépôt, téléchargeables sans compte GitHub. Les fichiers de l'onglet Actions, eux, demandent d'être connecté et disparaissent après 30 jours.
 
@@ -74,8 +76,8 @@ Les scripts : `installer/mac/make_dmg.sh` et `installer/windows/installer.iss`.
 
 ## Tester tout de suite
 
-- **App autonome** : lance `Malade.app`, choisis ton entrée audio dans *Options*, et joue. C'est le moyen le plus rapide de régler le son.
-- **AU** : copie `Malade.component` dans `~/Library/Audio/Plug-Ins/Components/` pour l'essayer dans Logic, GarageBand ou tout hôte AU.
+- **App autonome** : lance `GloriaVib.app`, choisis ton entrée audio dans *Options*, et joue. C'est le moyen le plus rapide de régler le son.
+- **AU** : copie `GloriaVib.component` dans `~/Library/Audio/Plug-Ins/Components/` pour l'essayer dans Logic, GarageBand ou tout hôte AU.
 
 ## Dans Pro Tools
 
@@ -84,7 +86,7 @@ Pro Tools ne charge que des plugins AAX **signés**. Deux étapes :
 1. **Pour développer** : inscris-toi comme développeur chez Avid et demande une licence **Pro Tools Developer**. Cette version de Pro Tools charge les plugins non signés. Copie le plugin ainsi :
 
    ```bash
-   sudo cp -R build/Malade_artefacts/Release/AAX/Malade.aaxplugin "/Library/Application Support/Avid/Audio/Plug-Ins/"
+   sudo cp -R build/Malade_artefacts/Release/AAX/GloriaVib.aaxplugin "/Library/Application Support/Avid/Audio/Plug-Ins/"
    ```
 
 2. **Pour ton Pro Tools habituel** : signe le plugin avec les outils PACE (*wraptool*), qu'Avid fournit aux développeurs inscrits, avec un compte iLok. PACE te donnera la commande exacte avec tes identifiants.
@@ -93,7 +95,7 @@ Attention : en 2026, plusieurs développeurs signalent des réponses lentes d'Av
 
 Constructeur : **Planet Gloria**, code constructeur `Pglo`, identifiant `com.planetgloria.malade` (dans `CMakeLists.txt`). Les mêmes nom et code pour tous les plugins Planet Gloria, pour qu'ils soient rangés ensemble dans les logiciels audio.
 
-Passage de Vibrato à Malade : l'identité du plugin a changé, les anciennes sessions ne le retrouvent pas. Il faut y réinsérer Malade.
+Passage de Vibrato à GloriaVib : l'identité du plugin a changé, les anciennes sessions ne le retrouvent pas. Il faut y réinsérer GloriaVib.
 
 ## Organisation du code
 

@@ -8,6 +8,7 @@ VibratoProcessor::VibratoProcessor()
                         .withInput  ("Sidechain", juce::AudioChannelSet::stereo(), false)),
       apvts (*this, nullptr, "VibratoState", params::createLayout())
 {
+    presets.adoptOldFolder ("Malade");   // GloriaVib was Malade before 0.5.0
     auto get = [this] (const char* pid)
     {
         auto* p = apvts.getRawParameterValue (pid);

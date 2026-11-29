@@ -1,4 +1,4 @@
-// Linux test helper: checks Malade's presets (save, change, load, Init,
+// Linux test helper: checks GloriaVib's presets (save, change, load, Init,
 // delete; "on" is left alone) and saves pictures of the window.
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "PluginProcessor.h"

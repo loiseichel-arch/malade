@@ -6,7 +6,7 @@ cmake_minimum_required (VERSION 3.22)
 set (CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
 set (CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
 
-project (Malade VERSION 0.4.0 LANGUAGES C CXX)
+project (GloriaVib VERSION 0.5.0 LANGUAGES C CXX)
 
 set (CMAKE_CXX_STANDARD 17)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -31,12 +31,13 @@ endif()
 # ---- Plugin ----------------------------------------------------------------
 # Planet Gloria: same company name and manufacturer code (Pglo) for every
 # plugin, so hosts list them together.
-juce_add_plugin (Malade
+juce_add_plugin (GloriaVib
     COMPANY_NAME              "Planet Gloria"
     BUNDLE_ID                 "com.planetgloria.malade"
     PLUGIN_MANUFACTURER_CODE  Pglo
     PLUGIN_CODE               Mald
-    PRODUCT_NAME              "Malade"
+    PRODUCT_NAME              "GloriaVib"
+    PLUGIN_NAME               "GloriaVib"
     FORMATS                   AAX AU VST3 Standalone
     IS_SYNTH                  FALSE
     NEEDS_MIDI_INPUT          FALSE
@@ -49,12 +50,12 @@ juce_add_plugin (Malade
     VST3_CATEGORIES           Fx Modulation
     COPY_PLUGIN_AFTER_BUILD   FALSE)
 
-target_sources (Malade PRIVATE
+target_sources (GloriaVib PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
     Source/ui/SketchLookAndFeel.cpp)
 
-target_include_directories (Malade PRIVATE Source)
+target_include_directories (GloriaVib PRIVATE Source)
 
 # Optional hand-written fonts: drop .ttf/.otf files in Assets/Fonts
 # (e.g. Patrick Hand and Caveat from Google Fonts). Without them the plugin
@@ -64,17 +65,17 @@ file (GLOB VIBRATO_FONTS CONFIGURE_DEPENDS
       "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Fonts/*.otf")
 if (VIBRATO_FONTS)
     juce_add_binary_data (VibratoAssets SOURCES ${VIBRATO_FONTS})
-    target_link_libraries (Malade PRIVATE VibratoAssets)
-    target_compile_definitions (Malade PRIVATE VIBRATO_HAS_FONTS=1)
+    target_link_libraries (GloriaVib PRIVATE VibratoAssets)
+    target_compile_definitions (GloriaVib PRIVATE VIBRATO_HAS_FONTS=1)
 endif()
 
-target_compile_definitions (Malade PUBLIC
+target_compile_definitions (GloriaVib PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 
-target_link_libraries (Malade
+target_link_libraries (GloriaVib
     PRIVATE
         juce::juce_audio_utils
     PUBLIC
@@ -84,7 +85,7 @@ target_link_libraries (Malade
 
 if (UNIX AND NOT APPLE)
     # Linux test builds: no audio device code needed for a plug-in.
-    target_compile_definitions (Malade PUBLIC JUCE_ALSA=0 JUCE_JACK=0)
+    target_compile_definitions (GloriaVib PUBLIC JUCE_ALSA=0 JUCE_JACK=0)
 endif()
 
 # Linux only: checks the presets and saves a picture of the window:
@@ -95,7 +96,7 @@ if (MALADE_TESTS AND UNIX AND NOT APPLE)
     target_sources (ui_snapshot PRIVATE tools/ui_snapshot.cpp Source/PluginProcessor.cpp
                     Source/PluginEditor.cpp Source/ui/SketchLookAndFeel.cpp)
     target_include_directories (ui_snapshot PRIVATE Source)
-    target_compile_definitions (ui_snapshot PRIVATE JucePlugin_Name="Malade" JucePlugin_VersionString="${PROJECT_VERSION}"
+    target_compile_definitions (ui_snapshot PRIVATE JucePlugin_Name="GloriaVib" JucePlugin_VersionString="${PROJECT_VERSION}"
                                 JUCE_ALSA=0 JUCE_JACK=0 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 VIBRATO_HAS_FONTS=1)
     target_link_libraries (ui_snapshot PRIVATE VibratoAssets juce::juce_audio_utils
                            juce::juce_recommended_config_flags)
